@@ -1,6 +1,6 @@
 # Keep Cloudflare preview URLs out of search until launch. The real domain does not match these.
-https://:project.pages.dev/*
+https://*.workers.dev/*
   X-Robots-Tag: noindex
 
-https://:version.:project.pages.dev/*
+https://*.pages.dev/*
   X-Robots-Tag: noindex
