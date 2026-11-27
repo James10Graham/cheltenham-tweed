@@ -1,0 +1,71 @@
+---
+import { Image } from 'astro:assets';
+import { kindLabels, longDate, type NewsKind } from '@/lib/news';
+
+interface Props {
+  post: {
+    id: string;
+    data: {
+      title: string;
+      date: Date;
+      kind: NewsKind;
+      summary?: string;
+      ends?: Date;
+      image?: ImageMetadata;
+      imageAlt?: string;
+    };
+  };
+  /** The newest post is shown larger. */
+  featured?: boolean;
+}
+
+const { post, featured = false } = Astro.props;
+const { title, date, kind, summary, ends, image, imageAlt } = post.data;
+const href = `/news/${post.id}`;
+const when =
+  kind === 'offer' && ends ? `Until ${longDate(ends)}` : longDate(date);
+---
+
+<article
+  class:list={[
+    'group',
+    featured && 'lg:grid lg:grid-cols-2 lg:items-center lg:gap-x-12',
+  ]}
+>
+  {image && (
+    <a
+      href={href}
+      tabindex="-1"
+      aria-hidden="true"
+      class:list={[
+        'block overflow-hidden rounded-base',
+        featured ? 'aspect-[3/2]' : 'aspect-[3/2]',
+      ]}
+    >
+      <Image
+        src={image}
+        alt={imageAlt ?? ''}
+        widths={featured ? [640, 960, 1280] : [360, 540, 720]}
+        sizes={
+          featured
+            ? '(min-width: 1024px) 560px, 100vw'
+            : '(min-width: 1024px) 360px, 100vw'
+        }
+        class="h-full w-full object-cover transition-transform duration-500 ease-out group-hover:scale-[1.03] motion-reduce:transition-none"
+      />
+    </a>
+  )}
+  <div class:list={[image && 'mt-4', image && featured && 'lg:mt-0']}>
+    <p class="text-sm text-muted">
+      {kindLabels[kind]} · {when}
+    </p>
+    <h3 class:list={['mt-1 font-serif', featured ? 'text-4xl' : 'text-3xl']}>
+      <a href={href} class="link-draw inline-block">
+        {title}
+      </a>
+    </h3>
+    {summary && (
+      <p class="mt-3 max-w-[var(--measure)] text-lg text-muted">{summary}</p>
+    )}
+  </div>
+</article>

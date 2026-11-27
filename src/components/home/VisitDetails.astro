@@ -1,0 +1,33 @@
+---
+import Button from '@/components/ui/Button.astro';
+import Hours from '@/components/layout/Hours.astro';
+import OpenStatus from '@/components/ui/OpenStatus.astro';
+import { site } from '@/lib/site';
+
+const tel = site.phone.replace(/\s/g, '');
+---
+
+<div>
+  <h2 class="text-3xl">Come and see us</h2>
+  <address class="mt-6 text-lg not-italic">
+    {site.name}
+    <br />
+    {site.address.street}, {site.address.town}
+    <br />
+    {site.address.postcode}
+  </address>
+  <p class="mt-4">
+    <OpenStatus />
+  </p>
+  <div class="mt-4 text-muted">
+    <Hours />
+  </div>
+  <div class="mt-8 flex flex-wrap items-center gap-x-6 gap-y-3">
+    <Button href={site.mapUrl} target="_blank" rel="noopener">
+      Get directions
+    </Button>
+    <a href={`tel:${tel}`} class="link-draw inline-block py-3">
+      Or call {site.phone}
+    </a>
+  </div>
+</div>

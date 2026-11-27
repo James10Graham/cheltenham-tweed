@@ -1,0 +1,29 @@
+---
+import ProductImage from './ProductImage.astro';
+import { priceLabel, type Product } from '@/lib/products';
+import { site } from '@/lib/site';
+
+interface Props {
+  product: Product;
+}
+
+const { product } = Astro.props;
+const image = product.images[0];
+---
+
+<a href={`/product/${product.handle}`} class="group block">
+  <div class="aspect-[3/4] overflow-hidden rounded-base bg-paper">
+    {image && (
+      <ProductImage
+        image={image}
+        width={600}
+        height={800}
+        class="h-full w-full object-cover transition-transform duration-500 ease-out group-hover:scale-105"
+      />
+    )}
+  </div>
+  <h3 class="mt-3 text-xl">{product.title}</h3>
+  <p class="text-sm text-muted">
+    {priceLabel(product, site.features.onlineShop)}
+  </p>
+</a>

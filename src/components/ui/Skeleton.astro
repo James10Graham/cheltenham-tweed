@@ -1,0 +1,11 @@
+---
+// Placeholder for content that is loading. Give it the exact size of the real
+// content (class or width/height) so nothing shifts when the content arrives.
+// Show it only if loading takes longer than ~300ms.
+interface Props {
+  class?: string;
+}
+const { class: className = '' } = Astro.props;
+---
+
+<div class={`skeleton ${className}`} aria-hidden="true"></div>

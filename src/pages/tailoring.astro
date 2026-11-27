@@ -1,0 +1,221 @@
+---
+import { Image } from 'astro:assets';
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import Container from '@/components/ui/Container.astro';
+import Button from '@/components/ui/Button.astro';
+import Hours from '@/components/layout/Hours.astro';
+import OpenStatus from '@/components/ui/OpenStatus.astro';
+import { site } from '@/lib/site';
+import shopFloor from '@/assets/images/shop/shop-interior-tweed-jackets-and-satchel.jpg';
+import navySuit from '@/assets/images/lifestyle/model-navy-three-piece-suit-flat-cap.jpg';
+
+const tel = site.phone.replace(/\s/g, '');
+
+const routes = [
+  {
+    name: 'Off the rail',
+    best: 'Best for wearing it this week',
+    line: 'Try things on and take them home. If something needs a tweak, that is the next row.',
+  },
+  {
+    name: 'Fitting and alterations',
+    best: 'Best for a garment from us that nearly fits',
+    line: 'Trouser and sleeve lengths, hems, taking in a waist and waistcoats, on what we sell.',
+  },
+  {
+    name: 'Made to measure',
+    best: 'Best for a suit made for you',
+    line: 'Cut to your measurements instead of taken off the rail. Ask in the shop about the cloth and the cut.',
+  },
+];
+
+const stages = [
+  {
+    name: 'Measure.',
+    line: 'We take your measurements in the shop.',
+  },
+  {
+    name: 'Choose.',
+    line: 'Pick the cloth and the cut. Tell us what it is for and we will help you narrow it down.',
+  },
+  {
+    name: 'Fit.',
+    line: 'We check how it sits on you and make the adjustments.',
+  },
+  {
+    name: 'Collect.',
+    line: 'Come back when it is ready. Ask us how long it will take when you are in, as it depends on the cloth and the cut.',
+  },
+];
+
+const faqs = [
+  {
+    q: 'Do I need an appointment?',
+    a: 'No. Walk in whenever we are open. There is no form to fill in and nothing to book.',
+  },
+  {
+    q: 'Can you alter something I bought elsewhere?',
+    a: 'No. We alter garments we have sold, and nothing else.',
+  },
+  {
+    q: 'Which alterations do you do?',
+    a: 'Trouser lengths, sleeve lengths, hems, taking in a waist and waistcoats.',
+  },
+  {
+    q: 'How long does made to measure take?',
+    a: 'It depends on the cloth and the cut. Ask in the shop and we will tell you.',
+  },
+  {
+    q: 'What does made to measure cost?',
+    a: 'That depends on the cloth and the cut too. Ask in the shop.',
+  },
+];
+---
+
+<BaseLayout
+  title="Tailoring"
+  description="Made to measure suits, and fitting and alterations on everything we sell, done in the shop on the Promenade in Cheltenham. Walk in any time we are open."
+>
+  <Container class="grid items-center gap-x-16 gap-y-12 py-12 lg:grid-cols-[3fr_2fr] lg:py-20">
+    <div>
+      <h1 class="max-w-[14ch] text-4xl lg:text-5xl">
+        Fitted properly, in the shop
+      </h1>
+      <p class="mt-6 max-w-[40ch] text-lg text-muted">
+        Walk in. No appointment, no form. Made to measure, and fitting and
+        alterations on everything we sell.
+      </p>
+      <div class="mt-8 flex flex-wrap items-center gap-x-6 gap-y-3">
+        <Button href="/contact">Find the shop</Button>
+        <a href={`tel:${tel}`} class="link-draw inline-block py-3 text-fg">
+          Or call {site.phone}
+        </a>
+      </div>
+      <p class="mt-6 text-muted">
+        <OpenStatus />
+      </p>
+    </div>
+    <div class="aspect-[4/3] overflow-hidden rounded-base lg:aspect-[4/5]">
+      <Image
+        src={shopFloor}
+        alt="Tweed jackets and a waistcoat on mannequins beside a brown leather satchel, with shirts and jumpers on rails behind"
+        widths={[480, 720, 960, 1200]}
+        quality={88}
+        sizes="(min-width: 1024px) 40vw, 100vw"
+        loading="eager"
+        fetchpriority="high"
+        class="h-full w-full object-cover object-[45%_50%]"
+      />
+    </div>
+  </Container>
+
+  <section class="bg-surface py-16 lg:py-24">
+    <Container>
+      <h2 class="max-w-[20ch]">Three ways we can help</h2>
+      <div class="mt-12">
+        {routes.map((route) => (
+          <div class="grid gap-x-16 gap-y-3 border-t border-line py-8 md:grid-cols-[2fr_3fr]">
+            <div>
+              <h3 class="font-serif text-3xl">{route.name}</h3>
+              <p class="mt-2 text-muted">{route.best}</p>
+            </div>
+            <p class="max-w-[var(--measure)] text-lg">{route.line}</p>
+          </div>
+        ))}
+      </div>
+    </Container>
+  </section>
+
+  <Container class="grid items-start gap-x-16 gap-y-12 py-16 lg:grid-cols-2 lg:py-24">
+    <div>
+      <h2>When you come in</h2>
+      <div class="mt-8 space-y-6">
+        {stages.map((stage) => (
+          <p class="max-w-[var(--measure)] text-lg text-muted">
+            <strong class="font-semibold text-fg">{stage.name}</strong>{' '}
+            {stage.line}
+          </p>
+        ))}
+      </div>
+    </div>
+    <div class="aspect-[4/3] overflow-hidden rounded-base lg:aspect-[4/5]">
+      <Image
+        src={navySuit}
+        alt="A man in a navy three-piece suit and flat cap, standing in a wood-panelled room lit by table lamps"
+        widths={[480, 720, 960, 1200]}
+        sizes="(min-width: 1024px) 40vw, 100vw"
+        class="h-full w-full object-cover object-[50%_50%]"
+      />
+    </div>
+  </Container>
+
+  <section class="bg-tint py-16 lg:py-24">
+    <Container class="grid gap-x-16 gap-y-8 lg:grid-cols-[2fr_3fr]">
+      <h2>Questions people ask</h2>
+      <div>
+        {faqs.map((faq) => (
+          <details class="group border-t border-line py-4 last:border-b">
+            <summary class="flex min-h-11 cursor-pointer list-none items-center justify-between gap-4 text-lg font-medium">
+              {faq.q}
+              <svg
+                class="size-5 shrink-0 transition-transform duration-200 group-open:rotate-180 motion-reduce:transition-none"
+                viewBox="0 0 20 20"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="1.5"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                aria-hidden="true"
+              >
+                <path d="M5 8l5 5 5-5"></path>
+              </svg>
+            </summary>
+            <p class="mt-3 max-w-[var(--measure)] text-muted">{faq.a}</p>
+          </details>
+        ))}
+      </div>
+    </Container>
+  </section>
+
+  <Container class="grid gap-x-16 gap-y-8 py-16 lg:grid-cols-[2fr_3fr] lg:py-24">
+    <h2>Walk in</h2>
+    <div>
+      <p class="max-w-[var(--measure)] text-lg text-muted">
+        No form, no booking. Come in while we are open and we will look after
+        you.
+      </p>
+      <address class="mt-6 text-lg not-italic">
+        {site.name}
+        <br />
+        {site.address.street}, {site.address.town}, {site.address.postcode}
+      </address>
+      <div class="mt-3 text-muted">
+        <Hours />
+      </div>
+      <p class="mt-6 flex flex-wrap gap-x-6 gap-y-1">
+        <a
+          href={site.mapUrl}
+          target="_blank"
+          rel="noopener"
+          class="link-draw inline-block py-3 text-fg"
+        >
+          Get directions
+        </a>
+        <a href={`tel:${tel}`} class="link-draw inline-block py-3 text-fg">
+          {site.phone}
+        </a>
+      </p>
+      <p class="mt-6 max-w-[var(--measure)] text-muted">
+        Dressing a wedding party?{' '}
+        <a href="/weddings" class="link-draw text-fg">
+          See weddings
+        </a>
+        . Going to the races?{' '}
+        <a href="/race-day" class="link-draw text-fg">
+          See race day
+        </a>
+        .
+      </p>
+    </div>
+  </Container>
+</BaseLayout>

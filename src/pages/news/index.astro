@@ -1,0 +1,123 @@
+---
+import { getCollection } from 'astro:content';
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import Container from '@/components/ui/Container.astro';
+import EmptyState from '@/components/ui/EmptyState.astro';
+import MonthCalendar from '@/components/news/MonthCalendar.astro';
+import PostCard from '@/components/news/PostCard.astro';
+import { buildDiary, livePosts, londonToday, monthBlocks } from '@/lib/news';
+import { racing } from '@/data/racing';
+
+const today = londonToday();
+const all = await getCollection('news');
+// Offers and events live in the diary; the list below is news and guides.
+const posts = livePosts(all, today).filter(
+  (p) => p.data.kind === 'news' || p.data.kind === 'guide',
+);
+const diary = buildDiary(all, racing, today);
+const months = monthBlocks(diary);
+const [latest, ...rest] = posts;
+---
+
+<BaseLayout
+  title="News, events and offers"
+  description="What is on at the shop and at Cheltenham Racecourse: offers, guides, and the dates for the Festival and the other race meetings."
+>
+  <Container class="pb-8 pt-12 lg:pb-12 lg:pt-20">
+    <h1 class="max-w-[16ch] text-4xl lg:text-5xl">News, events and offers</h1>
+    <p class="mt-6 max-w-[44ch] text-lg text-muted">
+      What is on at the shop, and what is on at the racecourse.
+    </p>
+  </Container>
+
+  <Container class="pb-16 lg:pb-24">
+    <div class="flex flex-col gap-x-16 gap-y-2 lg:flex-row lg:items-end lg:justify-between">
+      <div>
+        <h2>Coming up</h2>
+        <p class="mt-4 max-w-[var(--measure)] text-lg text-muted">
+          Race dates come from the racecourse, so check their site before you
+          travel.
+        </p>
+      </div>
+      <p>
+        <a href="/race-day" class="link-draw inline-block py-3 text-fg">
+          Dressing for the races
+        </a>
+      </p>
+    </div>
+    {diary.length > 0 ? (
+      <div
+        data-diary
+        class="mt-12 grid gap-x-12 gap-y-12 md:grid-cols-2 lg:grid-cols-3"
+      >
+        {months.map((block) => (
+          <MonthCalendar block={block} />
+        ))}
+      </div>
+    ) : (
+      <p class="mt-8 max-w-[var(--measure)] text-lg text-muted">
+        Nothing is booked in at the moment. Check back nearer the next meeting.
+      </p>
+    )}
+  </Container>
+
+  <section class="bg-surface py-16 lg:py-24">
+    <Container>
+      <h2>Latest from the shop</h2>
+      {latest ? (
+        <div class="mt-12 space-y-16">
+          <PostCard post={latest} featured />
+          {rest.length > 0 && (
+            <ul class="grid gap-x-6 gap-y-12 md:grid-cols-2 lg:grid-cols-3">
+              {rest.map((post) => (
+                <li>
+                  <PostCard post={post} />
+                </li>
+              ))}
+            </ul>
+          )}
+        </div>
+      ) : (
+        <div class="mt-8 max-w-3xl">
+          <EmptyState
+            title="Nothing new to report yet"
+            description="The diary above has what is coming up. In the meantime the shop is open for anyone who wants to look round, and the tweed is not going anywhere."
+            actionLabel="Dress for race day"
+            actionHref="/race-day"
+          />
+        </div>
+      )}
+    </Container>
+  </section>
+</BaseLayout>
+
+<script>
+  // The page is built ahead of time, so hide anything whose last day has passed (London time).
+  const today = new Intl.DateTimeFormat('en-CA', {
+    timeZone: 'Europe/London',
+    year: 'numeric',
+    month: '2-digit',
+    day: '2-digit',
+  }).format(new Date());
+  document.querySelectorAll<HTMLElement>('[data-diary-last]').forEach((row) => {
+    if ((row.dataset.diaryLast ?? '') < today) row.hidden = true;
+  });
+
+  // The countdown to the Festival, kept right if the page is older than today.
+  const days = (from: string, to: string) =>
+    Math.round(
+      (Date.parse(`${to}T00:00:00Z`) - Date.parse(`${from}T00:00:00Z`)) /
+        86_400_000,
+    );
+  document.querySelectorAll<HTMLElement>('[data-countdown]').forEach((el) => {
+    const away = days(today, el.dataset.countdown ?? today);
+    el.textContent =
+      away > 1
+        ? `In ${away} days`
+        : away === 1
+          ? 'Tomorrow'
+          : away === 0
+            ? 'Today'
+            : 'Under way';
+  });
+</script>

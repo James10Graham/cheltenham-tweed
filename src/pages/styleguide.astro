@@ -1,0 +1,297 @@
+---
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import Container from '@/components/ui/Container.astro';
+import Button from '@/components/ui/Button.astro';
+import Skeleton from '@/components/ui/Skeleton.astro';
+import EmptyState from '@/components/ui/EmptyState.astro';
+import ErrorMessage from '@/components/ui/ErrorMessage.astro';
+import BrandMark from '@/components/ui/BrandMark.astro';
+import Wordmark from '@/components/ui/Wordmark.astro';
+import OpenStatus from '@/components/ui/OpenStatus.astro';
+import ServicePanel from '@/components/home/ServicePanel.astro';
+import ShopMap from '@/components/contact/ShopMap.astro';
+import MonthCalendar from '@/components/news/MonthCalendar.astro';
+import PostCard from '@/components/news/PostCard.astro';
+import { buildDiary, monthBlocks } from '@/lib/news';
+import { racing } from '@/data/racing';
+import sample from '@/assets/images/lifestyle/model-green-tweed-three-piece-flat-cap.jpg';
+
+// Internal reference page: every token and state, in whichever theme is active.
+const surfaces = [
+  ['bg', 'bg-bg text-fg'],
+  ['surface', 'bg-surface text-fg'],
+  ['raised', 'bg-raised text-fg'],
+  ['paper', 'bg-paper text-[#1e1813]'],
+];
+const text = [
+  ['fg', 'text-fg'],
+  ['muted', 'text-muted'],
+  ['faint', 'text-faint'],
+];
+const colours = [
+  ['accent / on-accent', 'bg-accent text-on-accent'],
+  ['brand / on-brand', 'bg-brand text-on-brand'],
+  ['hunting / on-hunting', 'bg-hunting text-on-hunting'],
+];
+const status = [
+  ['success', 'border-success bg-success-subtle text-success'],
+  ['warning', 'border-warning bg-warning-subtle text-warning'],
+  ['error', 'border-error bg-error-subtle text-error'],
+  ['info', 'border-info bg-info-subtle text-info'],
+];
+---
+
+<BaseLayout title="Styleguide" noindex>
+  <Container class="space-y-16 py-12">
+    <header>
+      <h1>Styleguide</h1>
+      <p class="mt-3 max-w-[var(--measure)] text-muted">
+        Every token and state used on the site. Use the theme toggle in the
+        header to check both themes. Rules live in{' '}
+        <code>docs/design-brief.md</code> and <code>CLAUDE.md</code>.
+      </p>
+    </header>
+
+    <section class="space-y-6">
+      <h2>Surfaces and text</h2>
+      <ul class="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+        {surfaces.map(([name, cls]) => (
+          <li class={`rounded-base border border-line p-4 text-sm ${cls}`}>
+            {name}
+          </li>
+        ))}
+      </ul>
+      <div class="space-y-2 rounded-base border border-line bg-surface p-6">
+        {text.map(([name, cls]) => (
+          <p class={cls}>
+            {name}: The quick brown fox jumps over the lazy dog.
+          </p>
+        ))}
+      </div>
+    </section>
+
+    <section class="space-y-6">
+      <h2>Accent, brand and hunting</h2>
+      <ul class="grid gap-4 sm:grid-cols-3">
+        {colours.map(([name, cls]) => (
+          <li class={`rounded-base p-6 ${cls}`}>{name}</li>
+        ))}
+      </ul>
+      <p>
+        Burgundy as text:{' '}
+        <span class="text-brand-text">
+          Chelte<strong>nh</strong>am
+        </span>
+        . Hunting as text:{' '}
+        <span class="text-hunting-text">Cheltenham Tweed</span>.
+      </p>
+    </section>
+
+    <section class="space-y-6">
+      <h2>Status</h2>
+      <ul class="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+        {status.map(([name, cls]) => (
+          <li class={`rounded-base border p-4 ${cls}`}>{name}</li>
+        ))}
+      </ul>
+    </section>
+
+    <section class="space-y-4">
+      <h2>Type</h2>
+      <p class="font-serif text-5xl">Display 5xl</p>
+      <p class="font-serif text-4xl">Display 4xl</p>
+      <p class="font-serif text-3xl">Display 3xl</p>
+      <p class="font-serif text-2xl">Display 2xl</p>
+      <p class="text-lg">Large body (lg)</p>
+      <p class="max-w-[var(--measure)]">
+        Body (base). Classic quality menswear on the Promenade, with a personal
+        tailoring service and a long racing heritage. Line length is held to 65
+        characters.
+      </p>
+      <p class="text-sm text-muted">Small (sm)</p>
+      <p class="text-xs text-faint">Extra small (xs)</p>
+    </section>
+
+    <section class="space-y-6">
+      <h2>Buttons and links</h2>
+      <div class="flex flex-wrap items-center gap-4">
+        <Button>Primary</Button>
+        <Button variant="secondary">Secondary</Button>
+        <Button variant="ghost">Ghost</Button>
+        <Button disabled>Disabled</Button>
+        <a href="#" class="text-accent underline">
+          Inline link
+        </a>
+      </div>
+    </section>
+
+    <section class="space-y-6">
+      <h2>Shape</h2>
+      <p class="max-w-[var(--measure)] text-muted">
+        One radius (6px). A nested child's radius is the parent's minus the gap:
+        here 6px − 12px clamps to 0.
+      </p>
+      <div class="rounded-base border border-line-strong bg-surface p-3">
+        <div
+          class="bg-raised p-4"
+          style="border-radius: max(0px, calc(var(--radius) - 12px))"
+        >
+          Inner surface, radius 0
+        </div>
+      </div>
+      <div class="rounded-base border border-line-strong bg-surface p-[2px]">
+        <div
+          class="bg-raised p-4"
+          style="border-radius: max(0px, calc(var(--radius) - 2px))"
+        >
+          Inner surface, radius 4px
+        </div>
+      </div>
+    </section>
+
+    <section class="space-y-6">
+      <h2>Colour blocks</h2>
+      <p class="max-w-[var(--measure)] text-muted">
+        Flat oxblood for feature blocks (utility bar, hero panel, visit band).
+        Parchment text, bright gold links, gold button.
+      </p>
+      <div class="leather p-8">
+        <p class="font-serif text-2xl text-on-leather">Come and see us</p>
+        <p class="mt-2 text-on-leather-muted">Oxblood with parchment text.</p>
+        <div class="mt-4 flex flex-wrap items-center gap-6">
+          <Button variant="leather">Gold button</Button>
+          <a href="#" class="link-draw inline-block py-3 text-leather-accent">
+            Gold link
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <section class="space-y-6">
+      <h2>Logo</h2>
+      <p class="max-w-[var(--measure)] text-muted">
+        Wordmark (mask, takes the text colour) and the crest with its parts,
+        each in the version for the current theme.
+      </p>
+      <div class="text-accent">
+        <Wordmark class="w-72" />
+      </div>
+      <div class="flex flex-wrap items-end gap-8">
+        <BrandMark
+          class="size-40"
+          sizes="160px"
+          alt="The Cheltenham Tweed Co crest"
+        />
+        <BrandMark mark="horses" class="h-28 w-auto" sizes="150px" />
+        <BrandMark mark="shield" class="h-28 w-auto" sizes="100px" />
+        <BrandMark mark="crown" class="h-12 w-auto" sizes="80px" />
+      </div>
+    </section>
+
+    <section class="space-y-6">
+      <h2>Home components</h2>
+      <p class="text-muted">
+        Open status (live, London time): <OpenStatus />
+      </p>
+      <div class="grid max-w-3xl gap-x-6 gap-y-8 sm:grid-cols-2">
+        <ServicePanel
+          title="Service panel"
+          line="Photo on top, text below, underlined link."
+          href="#"
+          linkLabel="Standard link"
+          image={sample}
+          alt="A man in a green tweed suit and flat cap"
+        />
+        <ServicePanel
+          title="Race day panel"
+          line="The racing variant uses the NH maroon."
+          href="#"
+          linkLabel="Racing link"
+          image={sample}
+          alt="A man in a green tweed suit and flat cap"
+          racing
+        />
+      </div>
+    </section>
+
+    <section class="space-y-6">
+      <h2>News</h2>
+      <p class="max-w-[var(--measure)] text-muted">
+        The diary on /news is a month grid per month with something on. Racing
+        days are filled in the NH maroon, offer end days are outlined, and a
+        marked day links to its details. The Festival carries the horses mark
+        and a countdown. Post cards are typographic unless the post has a
+        photograph.
+      </p>
+      <div class="max-w-3xl">
+        <MonthCalendar
+          block={monthBlocks(buildDiary([], racing, '2026-11-25'))[2]}
+        />
+      </div>
+      <div class="grid max-w-3xl gap-x-6 gap-y-12 sm:grid-cols-2">
+        <PostCard
+          post={{
+            id: 'sample-guide',
+            data: {
+              title: 'A guide with a photograph',
+              date: new Date('2026-11-20'),
+              kind: 'guide',
+              summary: 'One sentence for the list.',
+              image: sample,
+              imageAlt: 'A man in a green tweed suit and flat cap',
+            },
+          }}
+        />
+        <PostCard
+          post={{
+            id: 'sample-news',
+            data: {
+              title: 'A news post without a photograph',
+              date: new Date('2026-11-10'),
+              kind: 'news',
+              summary: 'Typographic when there is no image.',
+            },
+          }}
+        />
+      </div>
+    </section>
+
+    <section class="space-y-6">
+      <h2>Shop map</h2>
+      <p class="max-w-[var(--measure)] text-muted">
+        Drawn from OpenStreetMap data saved in <code>src/data/map.json</code>
+        (refresh with <code>npm run map</code>). Colours are the semantic
+        tokens, so it follows the theme. Zoom buttons, drag with a mouse, arrow
+        keys and +/-, Ctrl or Cmd with the wheel. No third-party requests.
+      </p>
+      <ShopMap class="h-[28rem] max-w-3xl" />
+    </section>
+
+    <section class="space-y-6">
+      <h2>States</h2>
+      <h3>Loading</h3>
+      <div class="grid grid-cols-2 gap-6 md:grid-cols-4">
+        {[0, 1, 2, 3].map(() => (
+          <div>
+            <Skeleton class="aspect-[3/4] w-full" />
+            <Skeleton class="mt-3 h-6 w-3/4" />
+            <Skeleton class="mt-2 h-4 w-1/3" />
+          </div>
+        ))}
+      </div>
+      <h3>Empty</h3>
+      <EmptyState
+        title="Nothing in your basket yet"
+        description="The tweed is just this way."
+        actionLabel="Browse the shop"
+        actionHref="/shop"
+      />
+      <h3>Error</h3>
+      <ErrorMessage
+        title="We couldn't load this collection"
+        description="Check your connection and try again."
+        retryHref="#"
+      />
+    </section>
+  </Container>
+</BaseLayout>

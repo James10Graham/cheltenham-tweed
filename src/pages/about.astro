@@ -1,0 +1,179 @@
+---
+import { Image } from 'astro:assets';
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import Container from '@/components/ui/Container.astro';
+import Button from '@/components/ui/Button.astro';
+import Hours from '@/components/layout/Hours.astro';
+import OpenStatus from '@/components/ui/OpenStatus.astro';
+import { site } from '@/lib/site';
+import tweedWall from '@/assets/images/shop/shop-interior-tweed-jackets-and-satchel.jpg';
+import leatherBags from '@/assets/images/shop/shop-interior-leather-bags.jpg';
+
+const tel = site.phone.replace(/\s/g, '');
+
+// The walk round the shop. Each stop is a photograph of something in the shop
+// and only says what the photograph shows. To add a stop, add an object here.
+const [wide, ...pair] = [
+  {
+    heading: 'The tweed wall',
+    text: 'Jackets in herringbone and check, on the rail and on mannequins, under dark panelling.',
+    image: tweedWall,
+    alt: 'Tweed jackets on red hangers and on mannequins against dark wood panelling, with leather bags and flat caps on glass shelves behind',
+    position: '50% 50%',
+  },
+  {
+    heading: 'Waistcoats, satchels and caps',
+    text: 'A green tweed waistcoat with a leather satchel, and flat caps on the shelves beside it.',
+    image: tweedWall,
+    alt: 'A green tweed waistcoat over a white shirt on a mannequin, with a brown leather satchel across it',
+    position: '78% 50%',
+  },
+  {
+    heading: 'Bags and wallets',
+    text: 'Leather holdalls, satchels and wallets on a stand, with a round table of ties and accessories behind.',
+    image: leatherBags,
+    alt: 'Brown and tan leather holdalls and wallets on a display stand, on a herringbone wood floor, with a round wooden table of ties behind',
+    position: '50% 60%',
+  },
+];
+---
+
+<BaseLayout
+  title="About"
+  description="An independent menswear shop at 9 Promenade, Cheltenham: tweed, suits, tuxedos and shoes, with fitting and tailoring done in the shop."
+>
+  <Container class="py-12 lg:py-20">
+    <h1 class="max-w-[18ch] text-4xl lg:text-5xl">
+      An independent shop on the Promenade
+    </h1>
+    <p class="mt-8 max-w-[40ch] font-serif text-3xl">
+      We are a menswear shop at 9 Promenade. Come in, look around and try things
+      on, and someone will look after you. If it needs fitting, we do that here.
+    </p>
+    <p class="mt-6 max-w-[var(--measure)] text-lg text-muted">
+      The tweed side of the shop comes from National Hunt and country-sports
+      dress. We also dress people for weddings and the races.
+    </p>
+  </Container>
+
+  <Container>
+    <h2 class="sr-only">A walk round the shop</h2>
+    <figure>
+      <div class="aspect-[3/2] overflow-hidden rounded-base lg:aspect-[2/1]">
+        <Image
+          src={wide.image}
+          alt={wide.alt}
+          widths={[640, 960, 1280, 1600, 2048]}
+          quality={88}
+          sizes="(min-width: 1152px) 1152px, 100vw"
+          loading="eager"
+          fetchpriority="high"
+          class="h-full w-full object-cover"
+          style={`object-position: ${wide.position}`}
+        />
+      </div>
+      <figcaption class="mt-4 max-w-[var(--measure)]">
+        <h3 class="font-serif text-3xl">{wide.heading}</h3>
+        <p class="mt-2 text-lg text-muted">{wide.text}</p>
+      </figcaption>
+    </figure>
+  </Container>
+
+  <section class="mt-16 bg-surface py-16 lg:mt-24 lg:py-24">
+    <Container class="grid gap-x-6 gap-y-12 md:grid-cols-2">
+      {pair.map((stop) => (
+        <figure>
+          <div class="aspect-[4/5] overflow-hidden rounded-base">
+            <Image
+              src={stop.image}
+              alt={stop.alt}
+              widths={[480, 720, 960, 1200]}
+              quality={88}
+              sizes="(min-width: 768px) 560px, 100vw"
+              class="h-full w-full object-cover"
+              style={`object-position: ${stop.position}`}
+            />
+          </div>
+          <figcaption class="mt-4 max-w-[var(--measure)]">
+            <h3 class="font-serif text-3xl">{stop.heading}</h3>
+            <p class="mt-2 text-lg text-muted">{stop.text}</p>
+          </figcaption>
+        </figure>
+      ))}
+    </Container>
+  </section>
+
+  <Container class="grid gap-x-16 gap-y-8 py-16 lg:grid-cols-[2fr_3fr] lg:py-24">
+    <h2>What we stock</h2>
+    <div class="max-w-[var(--measure)] space-y-4 text-lg text-muted">
+      <p>
+        Our own{' '}
+        <a href="/shop/cheltenham-tweed" class="link-draw text-fg">
+          Cheltenham Tweed
+        </a>{' '}
+        label, alongside{' '}
+        <a href="/shop/marc-darcy" class="link-draw text-fg">
+          Marc Darcy
+        </a>
+        ,{' '}
+        <a href="/shop/cavani" class="link-draw text-fg">
+          Cavani
+        </a>{' '}
+        and{' '}
+        <a href="/shop/paul-andrews" class="link-draw text-fg">
+          Paul Andrews
+        </a>
+        . Wedding suits and tuxedos,{' '}
+        <a href="/shop/shoes" class="link-draw text-fg">
+          shoes
+        </a>{' '}
+        and accessories to go with them.
+      </p>
+      <p>
+        Fitting and alterations are done in the shop.{' '}
+        <a href="/tailoring" class="link-draw text-fg">
+          Tailoring
+        </a>
+        ,{' '}
+        <a href="/weddings" class="link-draw text-fg">
+          weddings
+        </a>{' '}
+        and{' '}
+        <a href="/race-day" class="link-draw text-fg">
+          race day
+        </a>{' '}
+        each have their own page.
+      </p>
+    </div>
+  </Container>
+
+  <section class="bg-tint py-16 lg:py-24">
+    <Container class="grid gap-x-16 gap-y-8 lg:grid-cols-[2fr_3fr]">
+      <h2>Come and see us</h2>
+      <div>
+        <p class="max-w-[var(--measure)] text-lg text-muted">
+          No appointment needed. Walk in whenever we are open.
+        </p>
+        <address class="mt-6 text-lg not-italic">
+          {site.name}
+          <br />
+          {site.address.street}, {site.address.town}, {site.address.postcode}
+        </address>
+        <p class="mt-3">
+          <OpenStatus />
+        </p>
+        <div class="mt-3 text-muted">
+          <Hours />
+        </div>
+        <div class="mt-8 flex flex-wrap items-center gap-x-6 gap-y-3">
+          <Button href={site.mapUrl} target="_blank" rel="noopener">
+            Get directions
+          </Button>
+          <a href={`tel:${tel}`} class="link-draw inline-block py-3 text-fg">
+            Or call {site.phone}
+          </a>
+        </div>
+      </div>
+    </Container>
+  </section>
+</BaseLayout>

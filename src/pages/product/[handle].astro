@@ -1,0 +1,46 @@
+---
+import ProductImage from '@/components/product/ProductImage.astro';
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import Container from '@/components/ui/Container.astro';
+import { getProducts, priceLabel } from '@/lib/products';
+import { site } from '@/lib/site';
+
+export async function getStaticPaths() {
+  const products = await getProducts();
+  return products.map((product) => ({
+    params: { handle: product.handle },
+    props: { product },
+  }));
+}
+
+const { product } = Astro.props;
+---
+
+<BaseLayout title={product.title}>
+  <Container class="grid gap-8 py-10 md:grid-cols-2">
+    <div class="space-y-4">
+      {product.images.map((img) => (
+        <ProductImage image={img} width={900} height={1200} class="w-full" />
+      ))}
+    </div>
+    <div>
+      <h1 class="text-3xl">{product.title}</h1>
+      <p class="mt-2 text-lg text-muted">
+        {priceLabel(product, site.features.onlineShop)}
+      </p>
+      <div class="prose mt-6" set:html={product.descriptionHtml} />
+      {!site.features.onlineShop && (
+        <p class="mt-8 max-w-[var(--measure)] text-lg text-muted">
+          Come in to try this on, or ring us on{' '}
+          <a
+            class="link-draw text-fg"
+            href={`tel:${site.phone.replace(/\s/g, '')}`}
+          >
+            {site.phone}
+          </a>
+          .
+        </p>
+      )}
+    </div>
+  </Container>
+</BaseLayout>

@@ -1,0 +1,17 @@
+---
+// Renders nothing until the online shop is switched on in src/lib/site.ts and there are
+// featured products. When Shopify is live, move this above the service panels on the home page.
+import Container from '@/components/ui/Container.astro';
+import ProductGrid from '@/components/product/ProductGrid.astro';
+import { getFeaturedProducts } from '@/lib/products';
+import { site } from '@/lib/site';
+
+const products = site.features.onlineShop ? await getFeaturedProducts() : [];
+---
+
+{products.length > 0 && (
+  <Container class="pt-24">
+    <h2 class="mb-8 text-2xl">Featured</h2>
+    <ProductGrid products={products} />
+  </Container>
+)}

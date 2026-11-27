@@ -1,0 +1,25 @@
+---
+import Button from './Button.astro';
+
+interface Props {
+  title: string;
+  /** What is missing and why, in plain language. Never blame the visitor. */
+  description: string;
+  actionLabel?: string;
+  actionHref?: string;
+}
+
+const { title, description, actionLabel, actionHref } = Astro.props;
+---
+
+<div class="rounded-base border border-line bg-surface p-8 text-center sm:p-12">
+  <h2 class="text-xl">{title}</h2>
+  <p class="mx-auto mt-3 max-w-[var(--measure)] text-muted">{description}</p>
+  {actionLabel && actionHref && (
+    <div class="mt-6">
+      <Button href={actionHref} variant="secondary">
+        {actionLabel}
+      </Button>
+    </div>
+  )}
+</div>

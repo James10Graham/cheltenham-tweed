@@ -1,0 +1,383 @@
+---
+// A map of the streets around the shop, drawn as SVG from src/data/map.json
+// (OpenStreetMap data, fetched once by `npm run map`). Colours are the site's
+// own tokens, so it follows the light and dark themes. No third-party requests.
+// Without JavaScript it is a fixed picture; the script adds zoom and pan.
+import map from '@/data/map.json';
+
+const { roads, buildings, green, water, places, labels, attribution, licence } =
+  map;
+
+// The starting window fits every named place with some room around it.
+const pad = 130;
+const padLeft = 120;
+const padRight = 220; // room for the controls, so the shop's label never sits under them
+const xs = places.map((p) => p.at[0]);
+const ys = places.map((p) => p.at[1]);
+const minX = Math.min(...xs) - padLeft;
+const maxX = Math.max(...xs) + padRight;
+const minY = Math.min(...ys) - pad;
+const maxY = Math.max(...ys) + pad;
+const fit = {
+  cx: (minX + maxX) / 2,
+  cy: (minY + maxY) / 2,
+  w: maxX - minX,
+  h: maxY - minY,
+};
+
+const shop = places.find((p) => p.kind === 'shop')!;
+const others = places.filter((p) => p.kind !== 'shop');
+
+interface Props {
+  class?: string;
+}
+const { class: className = '' } = Astro.props;
+
+// Screen-sized things (text, pin, markers) are scaled by --px, metres per pixel.
+const px = (n: number) => `calc(var(--px, 1) * ${n}px)`;
+---
+
+<div
+  data-shop-map
+  data-fit={JSON.stringify(fit)}
+  tabindex="0"
+  role="group"
+  aria-roledescription="map"
+  aria-label="Map of the streets around the shop. Use the arrow keys to move it and plus and minus to zoom."
+  class:list={[
+    'relative overflow-hidden rounded-base border border-line bg-surface',
+    className,
+  ]}
+>
+  <svg
+    viewBox={`${minX} ${minY} ${fit.w} ${fit.h}`}
+    preserveAspectRatio="xMidYMid meet"
+    role="img"
+    aria-labelledby="shop-map-title"
+    class="h-full w-full touch-pan-y select-none"
+  >
+    <title id="shop-map-title">
+      Map showing {shop.name} on the Promenade, with {others.map((p) => p.name).join(', ')} nearby.
+    </title>
+
+    <path d={water} class="fill-line" />
+    <path d={green} class="fill-hunting/20" />
+    <path
+      d={buildings}
+      class="fill-tint stroke-line"
+      style="stroke-width: 0.6"
+    />
+    <g fill="none" stroke-linecap="round" stroke-linejoin="round">
+      <path d={roads.minor} class="stroke-bg" style="stroke-width: 7" />
+      <path d={roads.major} class="stroke-bg" style="stroke-width: 12" />
+    </g>
+
+    <g class="fill-muted" text-anchor="middle" style={`font-size: ${px(11)}`}>
+      {labels.map((l) => (
+        <text
+          x={l.at[0]}
+          y={l.at[1]}
+          transform={`rotate(${l.angle} ${l.at[0]} ${l.at[1]})`}
+          dy="0.35em"
+          class="stroke-surface"
+          style={`paint-order: stroke; stroke-width: ${px(3)}; stroke-linejoin: round`}
+        >
+          {l.text}
+        </text>
+      ))}
+    </g>
+
+    {others.map((p) => (
+      <g style={`transform: translate(${p.at[0]}px, ${p.at[1]}px)`}>
+        <g style="transform: scale(var(--px, 1))">
+          <rect
+            x="-9"
+            y="-9"
+            width="18"
+            height="18"
+            class="fill-surface stroke-fg"
+            style="stroke-width: 1.5"
+          />
+          <text
+            y="0.35em"
+            text-anchor="middle"
+            class="fill-fg"
+            style="font-size: 12px; font-weight: 600"
+          >
+            {p.kind === 'car-park' ? 'P' : 'B'}
+          </text>
+          <text
+            y="24"
+            text-anchor="middle"
+            class="fill-fg stroke-surface"
+            style="font-size: 12px; font-weight: 600; paint-order: stroke; stroke-width: 3; stroke-linejoin: round"
+          >
+            {p.name}
+          </text>
+        </g>
+      </g>
+    ))}
+
+    <g style={`transform: translate(${shop.at[0]}px, ${shop.at[1]}px)`}>
+      <g style="transform: scale(var(--px, 1))">
+        <path
+          d="M0 0L-8-16A10 10 0 1 1 8-16Z"
+          class="fill-accent stroke-surface"
+          style="stroke-width: 2"
+        />
+        <circle cy="-22" r="3.5" class="fill-surface" />
+        <text
+          y="18"
+          text-anchor="middle"
+          class="fill-fg stroke-surface"
+          style="font-size: 13px; font-weight: 600; paint-order: stroke; stroke-width: 3.5; stroke-linejoin: round"
+        >
+          {shop.name}
+        </text>
+      </g>
+    </g>
+  </svg>
+
+  <div
+    data-map-controls
+    hidden
+    class="absolute right-3 top-3 flex flex-col gap-2"
+  >
+    <button
+      type="button"
+      data-map-zoom="in"
+      aria-label="Zoom in"
+      class="grid size-11 place-items-center rounded-base border border-line-strong bg-raised text-fg transition-colors duration-200 hover:border-accent hover:text-accent disabled:opacity-50"
+    >
+      <svg
+        viewBox="0 0 20 20"
+        class="size-5"
+        fill="none"
+        stroke="currentColor"
+        stroke-width="1.5"
+        stroke-linecap="round"
+        aria-hidden="true"
+      >
+        <path d="M10 4v12M4 10h12" />
+      </svg>
+    </button>
+    <button
+      type="button"
+      data-map-zoom="out"
+      aria-label="Zoom out"
+      class="grid size-11 place-items-center rounded-base border border-line-strong bg-raised text-fg transition-colors duration-200 hover:border-accent hover:text-accent disabled:opacity-50"
+    >
+      <svg
+        viewBox="0 0 20 20"
+        class="size-5"
+        fill="none"
+        stroke="currentColor"
+        stroke-width="1.5"
+        stroke-linecap="round"
+        aria-hidden="true"
+      >
+        <path d="M4 10h12" />
+      </svg>
+    </button>
+    <button
+      type="button"
+      data-map-zoom="reset"
+      aria-label="Show the shop and nearby car parks again"
+      class="grid size-11 place-items-center rounded-base border border-line-strong bg-raised text-fg transition-colors duration-200 hover:border-accent hover:text-accent"
+    >
+      <svg
+        viewBox="0 0 20 20"
+        class="size-5"
+        fill="none"
+        stroke="currentColor"
+        stroke-width="1.5"
+        stroke-linecap="round"
+        stroke-linejoin="round"
+        aria-hidden="true"
+      >
+        <path d="M4 8V4h4M16 8V4h-4M4 12v4h4M16 12v4h-4" />
+      </svg>
+    </button>
+  </div>
+
+  <p class="absolute bottom-0 right-0 bg-surface px-2 py-1 text-xs text-muted">
+    <a href={licence} class="underline" target="_blank" rel="noopener">
+      {attribution}
+    </a>
+  </p>
+</div>
+
+<script>
+  const root = document.querySelector<HTMLElement>('[data-shop-map]');
+  const svg = root?.querySelector('svg');
+
+  if (root && svg) {
+    const fit = JSON.parse(root.dataset.fit ?? '{}') as {
+      cx: number;
+      cy: number;
+      w: number;
+      h: number;
+    };
+    const reduce = window.matchMedia('(prefers-reduced-motion: reduce)');
+    const MIN_W = 140;
+    const MAX_W = 1000;
+    const LIMIT = 450;
+
+    type View = { cx: number; cy: number; w: number };
+    let view: View = { cx: fit.cx, cy: fit.cy, w: fit.w };
+    let frame = 0;
+
+    const size = () => {
+      const r = svg.getBoundingClientRect();
+      return { W: r.width || 1, H: r.height || 1 };
+    };
+    const clamp = (v: View): View => {
+      const w = Math.min(MAX_W, Math.max(MIN_W, v.w));
+      return {
+        w,
+        cx: Math.min(LIMIT, Math.max(-LIMIT, v.cx)),
+        cy: Math.min(LIMIT, Math.max(-LIMIT, v.cy)),
+      };
+    };
+    const startView = (): View => {
+      const { W, H } = size();
+      return { cx: fit.cx, cy: fit.cy, w: Math.max(fit.w, (fit.h * W) / H) };
+    };
+    const apply = (next: View) => {
+      view = clamp(next);
+      const { W, H } = size();
+      const h = (view.w * H) / W;
+      svg.setAttribute(
+        'viewBox',
+        `${view.cx - view.w / 2} ${view.cy - h / 2} ${view.w} ${h}`,
+      );
+      root.style.setProperty('--px', String(view.w / W));
+      const zoomIn = root.querySelector<HTMLButtonElement>(
+        '[data-map-zoom="in"]',
+      );
+      const zoomOut = root.querySelector<HTMLButtonElement>(
+        '[data-map-zoom="out"]',
+      );
+      if (zoomIn) zoomIn.disabled = view.w <= MIN_W + 0.5;
+      if (zoomOut) zoomOut.disabled = view.w >= MAX_W - 0.5;
+    };
+    const goTo = (target: View) => {
+      cancelAnimationFrame(frame);
+      const to = clamp(target);
+      if (reduce.matches) return apply(to);
+      const from = view;
+      const t0 = performance.now();
+      const step = (now: number) => {
+        const t = Math.min(1, (now - t0) / 200);
+        const e = t === 1 ? 1 : 1 - Math.pow(2, -10 * t); // exponential ease-out
+        apply({
+          cx: from.cx + (to.cx - from.cx) * e,
+          cy: from.cy + (to.cy - from.cy) * e,
+          w: from.w + (to.w - from.w) * e,
+        });
+        if (t < 1) frame = requestAnimationFrame(step);
+      };
+      frame = requestAnimationFrame(step);
+    };
+    // Zoom so the point under (ax, ay) in screen pixels stays where it is.
+    const zoomAt = (factor: number, ax: number, ay: number, animate = true) => {
+      const { W, H } = size();
+      const w = Math.min(MAX_W, Math.max(MIN_W, view.w * factor));
+      const h = (view.w * H) / W;
+      const nh = (w * H) / W;
+      const wx = view.cx + (ax / W - 0.5) * view.w;
+      const wy = view.cy + (ay / H - 0.5) * h;
+      const next = {
+        w,
+        cx: wx - (ax / W - 0.5) * w,
+        cy: wy - (ay / H - 0.5) * nh,
+      };
+      animate ? goTo(next) : apply(next);
+    };
+    const centre = () => {
+      const { W, H } = size();
+      return [W / 2, H / 2] as const;
+    };
+
+    apply(startView());
+    root
+      .querySelector<HTMLElement>('[data-map-controls]')
+      ?.removeAttribute('hidden');
+    svg.classList.add('cursor-grab');
+
+    root
+      .querySelectorAll<HTMLButtonElement>('[data-map-zoom]')
+      .forEach((button) => {
+        button.addEventListener('click', () => {
+          const action = button.dataset.mapZoom;
+          if (action === 'reset') return goTo(startView());
+          const [ax, ay] = centre();
+          zoomAt(action === 'in' ? 0.6 : 1 / 0.6, ax, ay);
+        });
+      });
+
+    // Drag to move with a mouse or pen. Touch keeps scrolling the page; use the buttons.
+    let drag: { x: number; y: number; start: View } | null = null;
+    svg.addEventListener('pointerdown', (e) => {
+      if (e.pointerType === 'touch') return;
+      cancelAnimationFrame(frame);
+      drag = { x: e.clientX, y: e.clientY, start: view };
+      svg.setPointerCapture(e.pointerId);
+      svg.classList.replace('cursor-grab', 'cursor-grabbing');
+    });
+    svg.addEventListener('pointermove', (e) => {
+      if (!drag) return;
+      const { W } = size();
+      const m = view.w / W;
+      apply({
+        ...drag.start,
+        cx: drag.start.cx - (e.clientX - drag.x) * m,
+        cy: drag.start.cy - (e.clientY - drag.y) * m,
+      });
+    });
+    const endDrag = () => {
+      drag = null;
+      svg.classList.replace('cursor-grabbing', 'cursor-grab');
+    };
+    svg.addEventListener('pointerup', endDrag);
+    svg.addEventListener('pointercancel', endDrag);
+
+    // Ctrl or Cmd with the wheel zooms. A plain wheel still scrolls the page.
+    svg.addEventListener(
+      'wheel',
+      (e) => {
+        if (!e.ctrlKey && !e.metaKey) return;
+        e.preventDefault();
+        const r = svg.getBoundingClientRect();
+        zoomAt(
+          Math.exp(e.deltaY * 0.004),
+          e.clientX - r.left,
+          e.clientY - r.top,
+          false,
+        );
+      },
+      { passive: false },
+    );
+
+    root.addEventListener('keydown', (e) => {
+      const move = view.w * 0.15;
+      const keys: Record<string, () => void> = {
+        ArrowLeft: () => goTo({ ...view, cx: view.cx - move }),
+        ArrowRight: () => goTo({ ...view, cx: view.cx + move }),
+        ArrowUp: () => goTo({ ...view, cy: view.cy - move }),
+        ArrowDown: () => goTo({ ...view, cy: view.cy + move }),
+        '+': () => zoomAt(0.6, ...centre()),
+        '=': () => zoomAt(0.6, ...centre()),
+        '-': () => zoomAt(1 / 0.6, ...centre()),
+        '0': () => goTo(startView()),
+      };
+      const action = keys[e.key];
+      if (action) {
+        e.preventDefault();
+        action();
+      }
+    });
+
+    new ResizeObserver(() => apply(view)).observe(svg);
+  }
+</script>

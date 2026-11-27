@@ -1,0 +1,28 @@
+---
+import ProductCard from './ProductCard.astro';
+import EmptyState from '@/components/ui/EmptyState.astro';
+import type { Product } from '@/lib/products';
+
+interface Props {
+  products: Product[];
+}
+
+const { products } = Astro.props;
+---
+
+{products.length === 0 ? (
+  <EmptyState
+    title="Nothing here just yet"
+    description="We're still adding this range to the site. Everything is in the shop, so come in or give us a ring."
+    actionLabel="Contact the shop"
+    actionHref="/contact"
+  />
+) : (
+  <ul class="reveal grid grid-cols-2 gap-6 md:grid-cols-3 lg:grid-cols-4">
+    {products.map((p, i) => (
+      <li style={`--i:${i}`}>
+        <ProductCard product={p} />
+      </li>
+    ))}
+  </ul>
+)}

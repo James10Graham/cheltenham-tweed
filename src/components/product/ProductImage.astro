@@ -1,0 +1,33 @@
+---
+import { Image } from 'astro:assets';
+import type { Product } from '@/lib/products';
+
+interface Props {
+  image: Product['images'][number];
+  width: number;
+  height: number;
+  class?: string;
+}
+
+const { image, width, height, class: className } = Astro.props;
+---
+
+{typeof image.src === 'string' ? (
+  // Remote (Shopify CDN) images
+  <img
+    src={image.src}
+    alt={image.alt}
+    width={width}
+    height={height}
+    class={className}
+    loading="lazy"
+  />
+) : (
+  <Image
+    src={image.src}
+    alt={image.alt}
+    width={width}
+    height={height}
+    class={className}
+  />
+)}

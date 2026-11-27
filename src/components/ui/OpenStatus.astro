@@ -1,0 +1,28 @@
+---
+// Plain-text opening hours that upgrade to "Open now, until 17:00" in the browser,
+// judged in London time. Works without JavaScript (the hours stay as written).
+import { site } from '@/lib/site';
+
+interface Props {
+  class?: string;
+}
+
+const { class: className = '' } = Astro.props;
+const fallback = site.hours
+  .map((h) => `${h.days} ${h.open} to ${h.close}`)
+  .join(' · ');
+---
+
+<span data-open-status class={className}>
+  {fallback}
+</span>
+
+<script>
+  import { getOpenStatus } from '@/lib/hours';
+  import { site } from '@/lib/site';
+
+  const status = getOpenStatus(new Date(), site.hours, site.hoursOverrides);
+  document.querySelectorAll<HTMLElement>('[data-open-status]').forEach((el) => {
+    el.textContent = status.text;
+  });
+</script>

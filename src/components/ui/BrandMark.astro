@@ -1,0 +1,51 @@
+---
+import { Image } from 'astro:assets';
+import crestLight from '@/assets/images/brand/logo-crest-light.png';
+import crestDark from '@/assets/images/brand/logo-crest-dark.png';
+import horsesLight from '@/assets/images/brand/crest-horses-light.png';
+import horsesDark from '@/assets/images/brand/crest-horses-dark.png';
+import crownLight from '@/assets/images/brand/crest-crown-light.png';
+import crownDark from '@/assets/images/brand/crest-crown-dark.png';
+import shieldLight from '@/assets/images/brand/crest-shield-light.png';
+import shieldDark from '@/assets/images/brand/crest-shield-dark.png';
+
+// The crest and its parts, in two versions cut from the supplied logo. "light" is the
+// supplied colours (for the light theme); "dark" is the same hues lifted so the maroon
+// horses and the "NH" show on espresso. The right one is chosen by the theme.
+const marks = {
+  crest: { light: crestLight, dark: crestDark },
+  horses: { light: horsesLight, dark: horsesDark },
+  crown: { light: crownLight, dark: crownDark },
+  shield: { light: shieldLight, dark: shieldDark },
+};
+
+interface Props {
+  mark?: keyof typeof marks;
+  /** Size and layout classes, e.g. "size-48 mx-auto". */
+  class?: string;
+  /** The `sizes` attribute for the rendered width. */
+  sizes: string;
+  /** Empty if the name is written beside it; a description where it stands alone. */
+  alt?: string;
+}
+
+const { mark = 'crest', class: className = '', sizes, alt = '' } = Astro.props;
+const { light, dark } = marks[mark];
+const common = {
+  widths: [192, 384, 576, 768],
+  sizes,
+  alt,
+  loading: 'lazy' as const,
+};
+---
+
+<Image
+  src={dark}
+  class:list={['block object-contain in-data-[theme=light]:hidden', className]}
+  {...common}
+/>
+<Image
+  src={light}
+  class:list={['hidden object-contain in-data-[theme=light]:block', className]}
+  {...common}
+/>

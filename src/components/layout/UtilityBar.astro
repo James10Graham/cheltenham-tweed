@@ -1,0 +1,19 @@
+---
+import Container from '@/components/ui/Container.astro';
+import OpenStatus from '@/components/ui/OpenStatus.astro';
+import { site } from '@/lib/site';
+
+const tel = site.phone.replace(/\s/g, '');
+---
+
+<div class="border-b border-line text-sm">
+  <Container class="flex flex-wrap items-center justify-between gap-x-6">
+    <a
+      href={`tel:${tel}`}
+      class="link-draw inline-flex min-h-11 items-center whitespace-nowrap text-accent transition-colors duration-200 hover:text-accent-hover"
+    >
+      Call {site.phone}
+    </a>
+    <OpenStatus class="min-h-6 py-1 text-muted" />
+  </Container>
+</div>

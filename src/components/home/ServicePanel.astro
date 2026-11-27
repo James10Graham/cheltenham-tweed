@@ -1,0 +1,55 @@
+---
+import { Image } from 'astro:assets';
+import type { ImageMetadata } from 'astro';
+import BrandMark from '@/components/ui/BrandMark.astro';
+
+interface Props {
+  title: string;
+  line: string;
+  href: string;
+  linkLabel: string;
+  image: ImageMetadata;
+  alt: string;
+  /** Racing content carries the crest's horses, the National Hunt mark. */
+  racing?: boolean;
+}
+
+const {
+  title,
+  line,
+  href,
+  linkLabel,
+  image,
+  alt,
+  racing = false,
+} = Astro.props;
+---
+
+<article class="group flex flex-col">
+  <a
+    href={href}
+    tabindex="-1"
+    class="block aspect-[4/5] overflow-hidden rounded-base bg-paper"
+  >
+    <Image
+      src={image}
+      alt={alt}
+      widths={[480, 720, 960, 1200]}
+      sizes="(min-width: 1024px) 33vw, 100vw"
+      class="h-full w-full object-cover transition-transform duration-500 ease-out group-hover:scale-105"
+    />
+  </a>
+  <h3 class="mt-5 flex items-center gap-3 text-xl">
+    {racing && <BrandMark mark="horses" class="h-6 w-auto" sizes="40px" />}
+    {title}
+  </h3>
+  <p class="mt-1 max-w-[32ch] grow text-muted">{line}</p>
+  <a
+    href={href}
+    class:list={[
+      'link-draw link-underlined mt-2 inline-block self-start py-3 text-accent',
+    ]}
+  >
+    {linkLabel}
+  </a>
+</article>

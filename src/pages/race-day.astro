@@ -1,0 +1,49 @@
+---
+import { Image } from 'astro:assets';
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import Container from '@/components/ui/Container.astro';
+import Button from '@/components/ui/Button.astro';
+import VisitSplit from '@/components/home/VisitSplit.astro';
+import BrandMark from '@/components/ui/BrandMark.astro';
+import suit from '@/assets/images/lifestyle/model-brown-tweed-suit-blue-bow-tie.jpg';
+---
+
+<BaseLayout
+  flush
+  title="Dressing for race day"
+  description="Tweed for the Cheltenham races, fitted and altered in the shop on the Promenade."
+>
+  <Container class="grid items-center gap-x-16 gap-y-10 py-12 lg:grid-cols-2 lg:py-20">
+    <div>
+      <h1>Dressing for race day</h1>
+      <p class="mt-6 max-w-[var(--measure)] text-lg text-muted">
+        A day at Cheltenham calls for tweed that is warm, well cut and happy
+        outdoors. Our own Cheltenham Tweed label is where we would start, and we
+        fit and alter it in the shop.
+      </p>
+      <p class="mt-4 max-w-[var(--measure)] text-lg text-muted">
+        Come in and try a few things on. Bring the shoes and the hat you plan to
+        wear and we will build the outfit around them.
+      </p>
+      <div class="mt-8">
+        <Button href="/shop/cheltenham-tweed" variant="secondary">
+          See the Cheltenham Tweed range
+        </Button>
+      </div>
+    </div>
+    <div class="aspect-[4/3] overflow-hidden rounded-base bg-paper">
+      <Image
+        src={suit}
+        alt="A man in a brown check tweed suit with a blue bow tie and a flower buttonhole, in front of a gilt frame"
+        widths={[480, 720, 960, 1200]}
+        sizes="(min-width: 1024px) 50vw, 100vw"
+        loading="eager"
+        class="h-full w-full object-cover"
+      />
+    </div>
+  </Container>
+  <Container class="flex justify-center pb-12 pt-4">
+    <BrandMark mark="horses" class="h-28 w-auto" sizes="150px" />
+  </Container>
+  <VisitSplit />
+</BaseLayout>

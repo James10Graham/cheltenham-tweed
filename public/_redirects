@@ -1,0 +1,21 @@
+# Old Wix URLs -> new pages (301). Confirm targets as pages are built.
+# Each rule has a trailing-slash twin because Cloudflare Pages matches exact paths.
+# /shop-2 and /shop-3 go to /shop until the owner confirms which collections they were.
+/shop-1       /shop/wedding   301
+/shop-1/      /shop/wedding   301
+/shop-2       /shop           301
+/shop-2/      /shop           301
+/shop-3       /shop           301
+/shop-3/      /shop           301
+/shop-4       /shop/cavani    301
+/shop-4/      /shop/cavani    301
+/shop-5       /shop/paul-andrews 301
+/shop-5/      /shop/paul-andrews 301
+/marcdarcy    /shop/marc-darcy 301
+/marcdarcy/   /shop/marc-darcy 301
+/tweed        /shop/cheltenham-tweed 301
+/tweed/       /shop/cheltenham-tweed 301
+/all-products /shop           301
+/all-products/ /shop          301
+/suits        /shop           301
+/suits/       /shop           301

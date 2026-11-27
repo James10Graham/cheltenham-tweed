@@ -1,0 +1,22 @@
+---
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import Hero from '@/components/home/Hero.astro';
+import Intro from '@/components/home/Intro.astro';
+import ServicePanels from '@/components/home/ServicePanels.astro';
+import Collections from '@/components/home/Collections.astro';
+import FeaturedProducts from '@/components/home/FeaturedProducts.astro';
+import NewsStrip from '@/components/home/NewsStrip.astro';
+import VisitSplit from '@/components/home/VisitSplit.astro';
+---
+
+<BaseLayout flush>
+  <Hero />
+  <Intro />
+  <div class="bg-surface py-16 lg:py-20">
+    <ServicePanels />
+  </div>
+  <Collections />
+  <FeaturedProducts />
+  <NewsStrip />
+  <VisitSplit />
+</BaseLayout>

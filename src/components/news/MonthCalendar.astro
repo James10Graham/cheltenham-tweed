@@ -1,0 +1,93 @@
+---
+import DiaryRow from './DiaryRow.astro';
+import { monthGrid, spokenDay, type MonthBlock } from '@/lib/news';
+
+interface Props {
+  block: MonthBlock;
+}
+
+const { block } = Astro.props;
+const weeks = monthGrid(block.year, block.month);
+const weekdays = ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'];
+---
+
+<section
+  data-diary-last={block.last}
+  aria-label={block.name}
+  class="border-t border-line pt-12 first:border-t-0 first:pt-0 md:border-t-0 md:pt-0"
+>
+  <div>
+    <h3 class="font-serif text-3xl">{block.name}</h3>
+    <table class="mt-6 w-full max-w-[19.25rem] border-separate border-spacing-0 text-center text-sm">
+      <caption class="sr-only">
+        {block.name}. Days with something on are links to the details.
+      </caption>
+      <thead>
+        <tr>
+          {weekdays.map((d) => (
+            <th scope="col" class="pb-2 font-normal text-muted">
+              {d}
+            </th>
+          ))}
+        </tr>
+      </thead>
+      <tbody>
+        {weeks.map((week) => (
+          <tr>
+            {week.map((n) => {
+              if (n === null) return <td class="p-0"></td>;
+              const mark = block.marks[n];
+              return (
+                <td class="p-0">
+                  {mark ? (
+                    <a
+                      href={`#${mark.id}`}
+                      aria-label={`${spokenDay(block.key, n)}: ${mark.label}`}
+                      class:list={[
+                        'mx-auto grid size-11 place-items-center rounded-base text-base font-semibold transition-colors duration-200',
+                        mark.kind === 'racing'
+                          ? 'border border-brand-text bg-brand text-on-brand hover:bg-brand/85'
+                          : 'border-2 border-fg text-fg hover:bg-tint',
+                      ]}
+                    >
+                      {n}
+                    </a>
+                  ) : (
+                    <span class="mx-auto grid size-11 place-items-center text-muted">
+                      {n}
+                    </span>
+                  )}
+                </td>
+              );
+            })}
+          </tr>
+        ))}
+      </tbody>
+    </table>
+    <p class="mt-4 flex flex-wrap items-center gap-x-6 gap-y-2 text-sm text-muted">
+      {block.items.some((i) => i.source === 'racecourse') && (
+        <span class="flex items-center gap-2">
+          <span
+            class="size-4 rounded-base border border-brand-text bg-brand"
+            aria-hidden="true"
+          ></span>
+          Racing at Cheltenham
+        </span>
+      )}
+      {block.items.some((i) => i.source === 'shop') && (
+        <span class="flex items-center gap-2">
+          <span
+            class="size-4 rounded-base border-2 border-fg"
+            aria-hidden="true"
+          ></span>
+          Offer ends
+        </span>
+      )}
+    </p>
+  </div>
+  <ul class="mt-8">
+    {block.items.map((item) => (
+      <DiaryRow item={item} />
+    ))}
+  </ul>
+</section>

@@ -1,0 +1,11 @@
+---
+import { site } from '@/lib/site';
+---
+
+<ul class="space-y-1 text-sm">
+  {site.hours.map((h) => (
+    <li>
+      {h.days}: {h.open} to {h.close}
+    </li>
+  ))}
+</ul>

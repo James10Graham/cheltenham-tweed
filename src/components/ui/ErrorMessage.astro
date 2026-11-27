@@ -1,0 +1,33 @@
+---
+import { site } from '@/lib/site';
+
+interface Props {
+  /** What happened. */
+  title: string;
+  /** Why, if known, and what the visitor can do next. */
+  description: string;
+  retryHref?: string;
+}
+
+const { title, description, retryHref } = Astro.props;
+const tel = site.phone.replace(/\s/g, '');
+---
+
+<div role="alert" class="rounded-base border border-error bg-error-subtle p-6">
+  <h2 class="text-lg text-fg">{title}</h2>
+  <p class="mt-2 text-muted">{description}</p>
+  <p class="mt-4 flex flex-wrap items-center gap-x-6 gap-y-2 text-sm">
+    {retryHref && (
+      <a href={retryHref} class="text-accent underline">
+        Try again
+      </a>
+    )}
+    <span>
+      Or ring us on{' '}
+      <a href={`tel:${tel}`} class="text-accent underline">
+        {site.phone}
+      </a>
+      .
+    </span>
+  </p>
+</div>

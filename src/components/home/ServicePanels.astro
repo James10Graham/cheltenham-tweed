@@ -1,0 +1,38 @@
+---
+import Container from '@/components/ui/Container.astro';
+import ServicePanel from './ServicePanel.astro';
+import tailoring from '@/assets/images/shop/shop-interior-tweed-jackets-and-satchel.jpg';
+import wedding from '@/assets/images/wedding/wedding-party-grey-suits-barn.jpg';
+import raceDay from '@/assets/images/lifestyle/model-green-tweed-three-piece-flat-cap.jpg';
+---
+
+<Container>
+  <h2 class="sr-only">What we do</h2>
+  <div class="grid gap-x-6 gap-y-12 lg:grid-cols-3">
+    <ServicePanel
+      title="Tailoring"
+      line="Fitting and alterations, done in the shop."
+      href="/tailoring"
+      linkLabel="Ask about tailoring"
+      image={tailoring}
+      alt="Tweed jackets and a waistcoat on mannequins beside a brown leather satchel, with shirts and jumpers on rails behind"
+    />
+    <ServicePanel
+      title="Weddings"
+      line="Suits and tuxedos for the whole wedding party."
+      href="/weddings"
+      linkLabel="Plan the wedding party"
+      image={wedding}
+      alt="A wedding party in light grey suits standing in a barn, with the bride and a young page boy at the centre"
+    />
+    <ServicePanel
+      title="Race day"
+      line="Tweed for the Cheltenham races."
+      href="/race-day"
+      linkLabel="Dress for the Festival"
+      image={raceDay}
+      alt="A man in a green tweed three-piece suit and flat cap on a country lane"
+      racing
+    />
+  </div>
+</Container>

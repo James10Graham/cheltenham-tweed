@@ -1,0 +1,22 @@
+---
+import { Image } from 'astro:assets';
+import VisitDetails from './VisitDetails.astro';
+import shopFloor from '@/assets/images/shop/shop-interior-leather-bags.jpg';
+---
+
+<!-- The hero's split pane, mirrored: the shop floor edge to edge on one side, the details on a tint. -->
+<section class="lg:grid lg:min-h-[32rem] lg:grid-cols-2">
+  <div class="aspect-[3/2] overflow-hidden lg:aspect-auto">
+    <Image
+      src={shopFloor}
+      alt="Leather holdalls and satchels on display in the shop"
+      widths={[640, 960, 1280, 1600, 2048]}
+      sizes="(min-width: 1024px) 50vw, 100vw"
+      quality={88}
+      class="h-full w-full object-cover"
+    />
+  </div>
+  <div class="flex flex-col justify-center bg-surface px-4 py-12 sm:px-8 lg:py-20 lg:pl-16 lg:pr-[max(1.5rem,calc((100vw-var(--content-width))/2+1.5rem))]">
+    <VisitDetails />
+  </div>
+</section>

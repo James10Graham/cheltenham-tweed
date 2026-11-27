@@ -1,0 +1,49 @@
+---
+import { Image } from 'astro:assets';
+import Button from '@/components/ui/Button.astro';
+import heroImage from '@/assets/images/lifestyle/model-navy-three-piece-suit-flat-cap.jpg';
+import { site } from '@/lib/site';
+
+const tel = site.phone.replace(/\s/g, '');
+const hours = site.hours
+  .map((h) => `${h.days} ${h.open} to ${h.close}`)
+  .join(' · ');
+---
+
+<section class="lg:grid lg:min-h-[34rem] lg:grid-cols-2">
+  <div class="aspect-[3/2] overflow-hidden lg:order-2 lg:aspect-auto">
+    <Image
+      src={heroImage}
+      alt="A man in a navy three-piece suit and flat cap, standing in a wood-panelled room lit by table lamps"
+      widths={[640, 960, 1280, 1600, 2048]}
+      quality={90}
+      sizes="(min-width: 1024px) 50vw, 100vw"
+      loading="eager"
+      fetchpriority="high"
+      class="h-full w-full object-cover"
+    />
+  </div>
+  <div class="flex flex-col justify-center bg-tint px-4 py-12 sm:px-8 lg:order-1 lg:py-20 lg:pr-16 lg:pl-[max(1.5rem,calc((100vw-var(--content-width))/2+1.5rem))]">
+    <h1 class="max-w-[14ch] text-4xl lg:text-5xl">{site.tagline}</h1>
+    <p class="mt-6 max-w-[40ch] text-lg text-muted">
+      Tweed, suits, tuxedos and shoes, with a personal tailoring service, on the
+      Promenade in Cheltenham.
+    </p>
+    <div class="mt-8 flex flex-wrap items-center gap-x-6 gap-y-3">
+      <Button href="/contact">Find the shop</Button>
+      <a href={`tel:${tel}`} class="link-draw inline-block py-3 text-fg">
+        Or call {site.phone}
+      </a>
+      {site.features.onlineShop && (
+        <a href="/shop" class="link-draw inline-block py-3 text-fg">
+          Shop online
+        </a>
+      )}
+    </div>
+    <p class="mt-8 text-sm text-muted">
+      {site.address.street}, {site.address.town}
+      <br />
+      {hours}
+    </p>
+  </div>
+</section>

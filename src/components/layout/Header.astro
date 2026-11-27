@@ -1,0 +1,43 @@
+---
+import Container from '@/components/ui/Container.astro';
+import Wordmark from '@/components/ui/Wordmark.astro';
+import BrandMark from '@/components/ui/BrandMark.astro';
+import ThemeToggle from '@/components/ui/ThemeToggle.astro';
+import { site } from '@/lib/site';
+
+const path = Astro.url.pathname;
+---
+
+<header class="border-b border-brass-line/50">
+  <Container class="flex flex-wrap items-center gap-x-6 py-3 sm:py-4">
+    <a
+      href="/"
+      class="flex items-center gap-3 text-accent transition-colors duration-200 hover:text-accent-hover"
+      aria-label={`${site.name}, home`}
+    >
+      <BrandMark mark="horses" class="h-8 w-auto sm:h-9" sizes="56px" />
+      <Wordmark class="w-52 sm:w-72" />
+    </a>
+    <nav
+      aria-label="Main"
+      class="order-3 w-full sm:order-2 sm:ml-auto sm:w-auto"
+    >
+      <ul class="flex flex-wrap justify-between gap-x-1 text-sm tracking-wide sm:justify-start sm:gap-x-6">
+        {site.nav.map((item) => (
+          <li>
+            <a
+              href={item.href}
+              class="link-draw inline-block py-3 text-muted transition-colors duration-200 hover:text-fg"
+              aria-current={path.startsWith(item.href) ? 'page' : undefined}
+            >
+              {item.label}
+            </a>
+          </li>
+        ))}
+      </ul>
+    </nav>
+    <div class="order-2 ml-auto sm:order-3 sm:ml-0">
+      <ThemeToggle />
+    </div>
+  </Container>
+</header>

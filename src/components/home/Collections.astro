@@ -1,0 +1,59 @@
+---
+import Container from '@/components/ui/Container.astro';
+import CollectionTile from './CollectionTile.astro';
+import { getCollections } from '@/lib/products';
+
+const collections = await getCollections();
+const withPhoto = collections.filter((c) => c.image).slice(0, 3);
+const text = collections.filter((c) => !withPhoto.includes(c));
+const mosaic = withPhoto.length === 3;
+---
+
+<div>
+  <Container class="py-16 lg:py-20">
+    <h2 class="text-2xl">The collections</h2>
+
+    {mosaic ? (
+      <div class="mt-8 grid gap-6 lg:grid-cols-[1.1fr_1fr]">
+        <CollectionTile
+          collection={withPhoto[0]}
+          large
+          sizes="(min-width: 1024px) 52vw, 100vw"
+        />
+        <div class="grid gap-6">
+          <CollectionTile
+            collection={withPhoto[1]}
+            sizes="(min-width: 1024px) 46vw, 100vw"
+          />
+          <CollectionTile
+            collection={withPhoto[2]}
+            sizes="(min-width: 1024px) 46vw, 100vw"
+          />
+        </div>
+      </div>
+    ) : (
+      <div class="mt-8 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+        {withPhoto.map((c) => (
+          <CollectionTile
+            collection={c}
+            sizes="(min-width: 1024px) 33vw, 100vw"
+          />
+        ))}
+      </div>
+    )}
+
+    {text.length > 0 && (
+      <p class="mt-10 flex flex-wrap items-baseline gap-x-6 gap-y-1">
+        <span class="text-muted">Also in the shop</span>
+        {text.map((c) => (
+          <a
+            href={`/shop/${c.handle}`}
+            class="link-draw inline-block py-3 font-serif text-xl text-fg transition-colors duration-200 hover:text-accent"
+          >
+            {c.title}
+          </a>
+        ))}
+      </p>
+    )}
+  </Container>
+</div>

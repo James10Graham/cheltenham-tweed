@@ -1,0 +1,276 @@
+/*
+ * Design tokens for Cheltenham Tweed Co. See docs/design-brief.md.
+ *
+ * Layers:
+ *   1. Primitives  (--p-*)  raw palette. Never used in components.
+ *   2. Semantic    (--c-*)  what components mean. The base values are the dark theme;
+ *                           [data-theme='light'] overrides them. The page sets the theme
+ *                           attribute, and light is the default (see BaseLayout). This is the only file allowed raw hex.
+ *   3. Tailwind mapping (@theme inline) exposes the semantic tokens as utilities
+ *      (bg-bg, text-fg, border-border, bg-accent ...).
+ *
+ * Colour values are proposals until the brand assets (logo hex, fonts) arrive.
+ * tests/unit/tokens.test.ts checks contrast; re-run it after any colour change.
+ */
+
+:root {
+  /* ---------- 1. Primitives ---------- */
+  --p-espresso-950: #14110f;
+  --p-espresso-900: #1c1815;
+  --p-espresso-800: #262019;
+  --p-espresso-700: #3a312a;
+
+  --p-parchment-50: #fffdf8;
+  --p-parchment-100: #fbf7ee;
+  --p-parchment-200: #f4eee2;
+  --p-parchment-300: #ede4d3;
+  --p-parchment-400: #d9cdb6;
+
+  /* Brass = the logo's saddle gold (#9b5e08, horseshoe, wordmark, crown). 300/400 are the
+     same hue lifted to read on the dark theme. */
+  --p-brass-300: #e8b466;
+  --p-brass-400: #d4953a;
+  --p-brass-600: #9b5e08; /* logo */
+  --p-brass-700: #7a4a08;
+
+  /* Burgundy = the logo's deep maroon (#480107, the "NH" and the horses). 500 is that
+     maroon lifted just enough to show as a fill on espresso; 300 is the text tint. */
+  --p-burgundy-300: #e5566a;
+  --p-burgundy-500: #6e0d1a;
+  --p-burgundy-700: #480107; /* logo */
+
+  --p-hunting-300: #6f9a7d;
+  --p-hunting-500: #2f4a3a;
+  --p-hunting-700: #2b4535;
+
+  /* Oxblood: the crest's maroon as a large flat colour. Same in both themes. */
+  --p-oxblood-800: #3a0a10;
+  --p-oxblood-700: #4b0e15;
+  --p-oxblood-600: #5e1620;
+
+  --p-ink: #1e1813;
+  --p-stone-300: #b3a78f;
+  --p-stone-400: #94877a;
+  --p-stone-500: #7a6c5c;
+  --p-stone-550: #857866;
+  --p-stone-600: #6a5e4f;
+  --p-stone-700: #5a4e41;
+
+  --p-success-dark: #6fa882;
+  --p-success-light: #2f6b45;
+  --p-warning-dark: #d9a441;
+  --p-warning-light: #8a5a00;
+  --p-error-dark: #e07a6e;
+  --p-error-light: #a02a2a;
+  --p-info-dark: #86a5bf;
+  --p-info-light: #3f6a8a;
+
+  /* ---------- 2. Semantic: dark (default) ---------- */
+  color-scheme: dark;
+
+  --c-bg: var(--p-espresso-950);
+  --c-surface: var(--p-espresso-900);
+  --c-surface-raised: var(--p-espresso-800);
+  --c-surface-paper: var(
+    --p-parchment-200
+  ); /* product image backing, both themes */
+
+  --c-fg: var(--p-parchment-300);
+  --c-fg-muted: var(--p-stone-300);
+  /* fg-faint: on bg and surface only, never surface-raised */
+  --c-fg-faint: var(--p-stone-400);
+
+  --c-border: var(--p-espresso-700);
+  --c-border-strong: var(--p-stone-500);
+
+  --c-accent: var(--p-brass-400);
+  --c-accent-hover: var(--p-brass-300);
+  --c-on-accent: var(--p-espresso-950);
+
+  --c-brand: var(--p-burgundy-500); /* NH burgundy fills */
+  --c-on-brand: var(--p-parchment-300);
+  --c-brand-text: var(--p-burgundy-300); /* burgundy as text or line */
+
+  --c-hunting: var(--p-hunting-500);
+  --c-on-hunting: var(--p-parchment-300);
+  --c-hunting-text: var(--p-hunting-300);
+
+  --c-focus: var(--p-brass-300);
+
+  --c-success: var(--p-success-dark);
+  --c-warning: var(--p-warning-dark);
+  --c-error: var(--p-error-dark);
+  --c-info: var(--p-info-dark);
+
+  --c-tweed-ink: var(--p-parchment-300);
+
+  /* Leather. Leather is the same dark oxblood in both themes and always carries
+     parchment text. Brass inside leather is a fixed bright gold, because the light
+     theme's normal brass is too dark on oxblood. */
+  --c-leather: var(--p-oxblood-700);
+  --c-leather-deep: var(--p-oxblood-800);
+  --c-leather-hi: var(--p-oxblood-600);
+  --c-on-leather: var(--p-parchment-300);
+  --c-on-leather-muted: #cdbbaa;
+  --c-leather-accent: #e0a957;
+  --c-leather-accent-hover: #eebf73;
+  --c-leather-ink: #1a0c08;
+  /* A soft warm tint for alternating sections, instead of a solid colour block. */
+  /* One soft tint for alternating bands (hero panel, collections): off-cream in the light
+     theme, a neutral warm dark in the dark theme. */
+  --c-tint: #1b1612;
+  --c-brass-line: #c48a33;
+
+  /* ---------- Shape, elevation, motion, layering (theme independent) ---------- */
+  --radius: 6px; /* the one corner radius. Nested: calc(var(--radius) - var(--gap)). */
+  --shadow-raised:
+    0 12px 32px -8px rgb(0 0 0 / 0.45), 0 2px 6px rgb(0 0 0 / 0.3);
+
+  --dur-fast: 100ms;
+  --dur-base: 200ms;
+  --dur-slow: 300ms;
+  --dur-slower: 500ms;
+  --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-in-quad: cubic-bezier(0.4, 0, 1, 1);
+
+  --z-base: 0;
+  --z-sticky: 20;
+  --z-drawer: 40;
+  --z-modal: 50;
+  --z-toast: 60;
+
+  --measure: 65ch;
+  --content-width: 72rem;
+}
+
+/* ---------- Semantic: light ---------- */
+:root[data-theme='light'] {
+  color-scheme: light;
+
+  --c-bg: var(--p-parchment-200);
+  --c-surface: var(--p-parchment-100);
+  --c-surface-raised: var(--p-parchment-50);
+  --c-surface-paper: var(--p-parchment-200);
+
+  --c-fg: var(--p-ink);
+  --c-fg-muted: var(--p-stone-700);
+  --c-fg-faint: var(--p-stone-600);
+
+  --c-border: var(--p-parchment-400);
+  --c-border-strong: var(--p-stone-550);
+
+  --c-accent: var(--p-brass-600);
+  --c-accent-hover: var(--p-brass-700);
+  --c-on-accent: var(--p-parchment-100);
+
+  --c-brand: var(--p-burgundy-700);
+  --c-on-brand: var(--p-parchment-100);
+  --c-brand-text: var(--p-burgundy-700);
+
+  --c-hunting: var(--p-hunting-700);
+  --c-on-hunting: var(--p-parchment-100);
+  --c-hunting-text: var(--p-hunting-700);
+
+  --c-focus: var(--p-brass-700);
+
+  --c-success: var(--p-success-light);
+  --c-warning: var(--p-warning-light);
+  --c-error: var(--p-error-light);
+  --c-info: var(--p-info-light);
+
+  --c-tweed-ink: var(--p-ink);
+
+  --shadow-raised:
+    0 12px 32px -8px rgb(60 40 20 / 0.22), 0 2px 6px rgb(60 40 20 / 0.12);
+
+  --c-brass-line: var(--p-brass-600);
+  --c-tint: #faf6ef;
+}
+
+/* ---------- 3. Tailwind mapping ---------- */
+@theme inline {
+  --color-*: initial;
+  --color-transparent: transparent;
+  --color-current: currentColor;
+
+  --color-bg: var(--c-bg);
+  --color-surface: var(--c-surface);
+  --color-raised: var(--c-surface-raised);
+  --color-paper: var(--c-surface-paper);
+  --color-fg: var(--c-fg);
+  --color-muted: var(--c-fg-muted);
+  --color-faint: var(--c-fg-faint);
+  --color-line: var(--c-border);
+  --color-line-strong: var(--c-border-strong);
+  --color-accent: var(--c-accent);
+  --color-accent-hover: var(--c-accent-hover);
+  --color-on-accent: var(--c-on-accent);
+  --color-brand: var(--c-brand);
+  --color-on-brand: var(--c-on-brand);
+  --color-brand-text: var(--c-brand-text);
+  --color-hunting: var(--c-hunting);
+  --color-on-hunting: var(--c-on-hunting);
+  --color-hunting-text: var(--c-hunting-text);
+  --color-focus: var(--c-focus);
+  --color-leather: var(--c-leather);
+  --color-leather-deep: var(--c-leather-deep);
+  --color-leather-hi: var(--c-leather-hi);
+  --color-on-leather: var(--c-on-leather);
+  --color-on-leather-muted: var(--c-on-leather-muted);
+  --color-leather-accent: var(--c-leather-accent);
+  --color-leather-accent-hover: var(--c-leather-accent-hover);
+  --color-leather-ink: var(--c-leather-ink);
+  --color-tint: var(--c-tint);
+  --color-brass-line: var(--c-brass-line);
+  --color-success: var(--c-success);
+  --color-warning: var(--c-warning);
+  --color-error: var(--c-error);
+  --color-info: var(--c-info);
+  --color-success-subtle: color-mix(
+    in oklab,
+    var(--c-success) 14%,
+    var(--c-bg)
+  );
+  --color-warning-subtle: color-mix(
+    in oklab,
+    var(--c-warning) 14%,
+    var(--c-bg)
+  );
+  --color-error-subtle: color-mix(in oklab, var(--c-error) 14%, var(--c-bg));
+  --color-info-subtle: color-mix(in oklab, var(--c-info) 14%, var(--c-bg));
+
+  --radius-*: initial;
+  --radius-base: var(--radius);
+  --radius-full: 9999px;
+
+  --shadow-*: initial;
+  --shadow-raised: var(--shadow-raised);
+
+  --font-serif:
+    'Cormorant Garamond', 'Iowan Old Style', 'Palatino Linotype', Georgia, serif;
+  --font-sans:
+    'Hanken Grotesk', system-ui, -apple-system, 'Segoe UI', sans-serif;
+
+  /* Fluid type scale, ratio about 1.25. Display (serif) only from 2xl up. */
+  --text-xs: 0.8125rem;
+  --text-xs--line-height: 1.5;
+  --text-sm: 0.9375rem;
+  --text-sm--line-height: 1.55;
+  --text-base: clamp(1.0625rem, 1.02rem + 0.2vw, 1.125rem);
+  --text-base--line-height: 1.6;
+  --text-lg: clamp(1.25rem, 1.18rem + 0.35vw, 1.4375rem);
+  --text-lg--line-height: 1.45;
+  --text-xl: clamp(1.5rem, 1.35rem + 0.7vw, 1.875rem);
+  --text-xl--line-height: 1.25;
+  --text-2xl: clamp(1.875rem, 1.6rem + 1.3vw, 2.5rem);
+  --text-2xl--line-height: 1.15;
+  --text-3xl: clamp(2.25rem, 1.8rem + 2.2vw, 3.25rem);
+  --text-3xl--line-height: 1.1;
+  --text-4xl: clamp(2.75rem, 2rem + 3.6vw, 4.5rem);
+  --text-4xl--line-height: 1.05;
+  --text-5xl: clamp(3.25rem, 2.2rem + 5vw, 6rem);
+  --text-5xl--line-height: 1;
+
+  --ease-out: var(--ease-out-expo);
+  --ease-in: var(--ease-in-quad);
+}

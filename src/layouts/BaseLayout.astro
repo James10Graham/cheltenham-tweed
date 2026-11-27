@@ -1,0 +1,103 @@
+---
+import '@/styles/global.css';
+import UtilityBar from '@/components/layout/UtilityBar.astro';
+import Header from '@/components/layout/Header.astro';
+import Footer from '@/components/layout/Footer.astro';
+import { site } from '@/lib/site';
+import { storeJsonLd } from '@/lib/seo';
+
+interface Props {
+  title?: string;
+  description?: string;
+  noindex?: boolean;
+  /** True when the page ends in a full-width band that should meet the footer. */
+  flush?: boolean;
+}
+
+const {
+  title,
+  description = site.description,
+  noindex = false,
+  flush = false,
+} = Astro.props;
+const pageTitle = title
+  ? `${title} | ${site.name}`
+  : `${site.name} | ${site.tagline}`;
+const canonical = new URL(Astro.url.pathname, site.url).href;
+---
+
+<!doctype html>
+<html lang="en-GB" data-theme="light">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{pageTitle}</title>
+    <meta name="description" content={description} />
+    <link rel="canonical" href={canonical} />
+    <link rel="icon" href="/favicon.ico" sizes="48x48" />
+    <link rel="icon" href="/icon-192.png" type="image/png" sizes="192x192" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <link rel="manifest" href="/site.webmanifest" />
+    <meta name="theme-color" />
+    {noindex && <meta name="robots" content="noindex, nofollow" />}
+    <link rel="sitemap" href="/sitemap-index.xml" />
+    <link
+      rel="preload"
+      href="/fonts/hanken-grotesk-latin.woff2"
+      as="font"
+      type="font/woff2"
+      crossorigin
+    />
+    <link
+      rel="preload"
+      href="/fonts/cormorant-garamond-latin.woff2"
+      as="font"
+      type="font/woff2"
+      crossorigin
+    />
+    <script is:inline>
+      // Light is the default; apply a saved choice before first paint to avoid a flash.
+      try {
+        // ?theme=light|dark overrides the saved choice (QA and screenshots).
+        const asked = new URLSearchParams(location.search).get('theme');
+        const saved = asked || localStorage.getItem('theme');
+        document.documentElement.dataset.theme =
+          saved === 'dark' ? 'dark' : 'light';
+      } catch {
+        document.documentElement.dataset.theme = 'light';
+      }
+      // Browser chrome matches the page colour. Read from the token so no hex lives here.
+      addEventListener('DOMContentLoaded', () => {
+        const bg = getComputedStyle(document.documentElement)
+          .getPropertyValue('--color-bg')
+          .trim();
+        if (bg)
+          document
+            .querySelector('meta[name="theme-color"]')
+            ?.setAttribute('content', bg);
+      });
+    </script>
+    <meta property="og:title" content={pageTitle} />
+    <meta property="og:description" content={description} />
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content={canonical} />
+    <script
+      type="application/ld+json"
+      set:html={JSON.stringify(storeJsonLd())}
+    />
+  </head>
+  <body class="flex min-h-screen flex-col">
+    <a
+      href="#main"
+      class="sr-only z-[var(--z-toast)] rounded-base bg-accent px-4 py-3 text-on-accent focus:not-sr-only focus:fixed focus:left-4 focus:top-4"
+    >
+      Skip to content
+    </a>
+    <UtilityBar />
+    <Header />
+    <main id="main" class:list={['flex-1', !flush && 'pb-24']}>
+      <slot />
+    </main>
+    <Footer />
+  </body>
+</html>
