@@ -15,7 +15,7 @@ const posts = livePosts(await getCollection('news'), londonToday()).slice(0, 3);
         <li>
           <a
             href={`/news/${p.id}`}
-            class="link-draw inline-block font-serif text-xl text-fg transition-colors duration-200 hover:text-accent"
+            class="link-draw inline-block py-2 font-serif text-xl text-fg transition-colors duration-200 hover:text-accent"
           >
             {p.data.title}
           </a>

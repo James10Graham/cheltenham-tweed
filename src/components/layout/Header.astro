@@ -9,20 +9,21 @@ const path = Astro.url.pathname;
 ---
 
 <header class="border-b border-brass-line/50">
-  <Container class="flex flex-wrap items-center gap-x-6 py-3 sm:py-4">
+  <Container class="flex items-center gap-x-3 py-3 sm:py-4 lg:gap-x-6">
     <a
       href="/"
-      class="flex items-center gap-3 text-accent transition-colors duration-200 hover:text-accent-hover"
+      class="flex min-w-0 items-center gap-3 text-accent transition-colors duration-200 hover:text-accent-hover"
       aria-label={`${site.name}, home`}
     >
-      <BrandMark mark="horses" class="h-8 w-auto sm:h-9" sizes="56px" />
-      <Wordmark class="w-52 sm:w-72" />
+      <BrandMark
+        mark="horses"
+        class="h-8 w-auto shrink-0 sm:h-9"
+        sizes="56px"
+      />
+      <Wordmark class="w-40 sm:w-72" />
     </a>
-    <nav
-      aria-label="Main"
-      class="order-3 w-full sm:order-2 sm:ml-auto sm:w-auto"
-    >
-      <ul class="flex flex-wrap justify-between gap-x-1 text-sm tracking-wide sm:justify-start sm:gap-x-6">
+    <nav aria-label="Main" class="ml-auto hidden lg:block">
+      <ul class="flex gap-x-6 text-sm tracking-wide">
         {site.nav.map((item) => (
           <li>
             <a
@@ -36,8 +37,152 @@ const path = Astro.url.pathname;
         ))}
       </ul>
     </nav>
-    <div class="order-2 ml-auto sm:order-3 sm:ml-0">
+    <div class="ml-auto flex items-center lg:ml-0">
       <ThemeToggle />
+      <button
+        type="button"
+        data-menu-open
+        class="inline-flex size-11 items-center justify-center rounded-base text-muted transition-colors duration-200 hover:text-accent lg:hidden"
+        aria-label="Open menu"
+        aria-haspopup="dialog"
+        hidden
+      >
+        <svg
+          viewBox="0 0 24 24"
+          width="20"
+          height="20"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="1.5"
+          stroke-linecap="round"
+          aria-hidden="true"
+        >
+          <path d="M4 7h16M4 12h16M4 17h16" />
+        </svg>
+      </button>
     </div>
   </Container>
+
+  <!-- Without JavaScript the menu button stays hidden and the links show as a plain row. -->
+  <noscript>
+    <nav aria-label="Main" class="lg:hidden">
+      <Container>
+        <ul class="flex flex-wrap gap-x-4 pb-3 text-sm">
+          {site.nav.map((item) => (
+            <li>
+              <a href={item.href} class="inline-block py-3 text-muted">
+                {item.label}
+              </a>
+            </li>
+          ))}
+        </ul>
+      </Container>
+    </nav>
+  </noscript>
+
+  <dialog
+    data-menu
+    aria-label="Menu"
+    class="menu fixed inset-y-0 right-0 left-auto m-0 h-dvh max-h-none w-[min(20rem,100%)] border-l border-line bg-raised p-0 text-fg shadow-raised lg:hidden"
+  >
+    <div class="flex h-full flex-col px-6 pt-3 pb-[max(2rem,env(safe-area-inset-bottom))]">
+      <button
+        type="button"
+        data-menu-close
+        class="-mr-3 inline-flex size-11 items-center justify-center self-end rounded-base text-muted transition-colors duration-200 hover:text-accent"
+        aria-label="Close menu"
+      >
+        <svg
+          viewBox="0 0 24 24"
+          width="20"
+          height="20"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="1.5"
+          stroke-linecap="round"
+          aria-hidden="true"
+        >
+          <path d="M6 6l12 12M18 6L6 18" />
+        </svg>
+      </button>
+      <nav aria-label="Main">
+        <ul class="mt-4 text-lg">
+          {site.nav.map((item) => (
+            <li>
+              <a
+                href={item.href}
+                class="block min-h-11 py-3 text-fg transition-colors duration-200 hover:text-accent aria-[current=page]:text-accent"
+                aria-current={path.startsWith(item.href) ? 'page' : undefined}
+              >
+                {item.label}
+              </a>
+            </li>
+          ))}
+        </ul>
+      </nav>
+      <a
+        href={`tel:${site.phone.replace(/\s/g, '')}`}
+        class="link-underlined link-draw mt-auto inline-block py-3 text-accent"
+      >
+        Call {site.phone}
+      </a>
+    </div>
+  </dialog>
 </header>
+
+<script>
+  const menu = document.querySelector<HTMLDialogElement>('[data-menu]');
+  const opener = document.querySelector<HTMLButtonElement>('[data-menu-open]');
+  const closer = document.querySelector<HTMLButtonElement>('[data-menu-close]');
+
+  if (menu && opener && typeof menu.showModal === 'function') {
+    opener.hidden = false;
+    opener.addEventListener('click', () => menu.showModal());
+    closer?.addEventListener('click', () => menu.close());
+    // A tap on the backdrop (the dialog element itself) closes it.
+    menu.addEventListener('click', (e) => {
+      if (e.target === menu) menu.close();
+    });
+    // Following a link to the page you are on would leave the menu open.
+    menu
+      .querySelectorAll('a')
+      .forEach((a) => a.addEventListener('click', () => menu.close()));
+    // Opening on a phone and then rotating or widening past lg should not strand the dialog.
+    matchMedia('(min-width: 1024px)').addEventListener('change', (e) => {
+      if (e.matches) menu.close();
+    });
+  }
+</script>
+
+<style>
+  /* Slides in from the right; opacity and transform only. Reduced motion keeps the crossfade. */
+  .menu {
+    opacity: 0;
+    transform: translateX(100%);
+    transition:
+      opacity var(--dur-base) var(--ease-in-quad),
+      transform var(--dur-slow) var(--ease-in-quad),
+      overlay var(--dur-slow) allow-discrete,
+      display var(--dur-slow) allow-discrete;
+  }
+  .menu[open] {
+    opacity: 1;
+    transform: none;
+    transition-timing-function: var(--ease-out-expo);
+  }
+  @starting-style {
+    .menu[open] {
+      opacity: 0;
+      transform: translateX(100%);
+    }
+  }
+  .menu::backdrop {
+    background: rgb(0 0 0 / 0.4);
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .menu,
+    .menu[open] {
+      transform: none;
+    }
+  }
+</style>

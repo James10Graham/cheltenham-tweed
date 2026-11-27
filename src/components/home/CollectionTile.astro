@@ -19,7 +19,7 @@ const { handle, title, summary, image, imageAlt } = collection;
     tabindex="-1"
     class:list={[
       'block overflow-hidden rounded-base bg-paper',
-      large ? 'aspect-[4/5] lg:aspect-auto lg:grow' : 'aspect-[16/10]',
+      large ? 'aspect-[4/3] lg:aspect-auto lg:grow' : 'aspect-[16/10]',
     ]}
   >
     {image && typeof image !== 'string' && (

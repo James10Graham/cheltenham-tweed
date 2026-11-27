@@ -266,9 +266,9 @@
   --text-2xl--line-height: 1.15;
   --text-3xl: clamp(2.25rem, 1.8rem + 2.2vw, 3.25rem);
   --text-3xl--line-height: 1.1;
-  --text-4xl: clamp(2.75rem, 2rem + 3.6vw, 4.5rem);
+  --text-4xl: clamp(2.25rem, 1.5rem + 4.2vw, 4.5rem);
   --text-4xl--line-height: 1.05;
-  --text-5xl: clamp(3.25rem, 2.2rem + 5vw, 6rem);
+  --text-5xl: clamp(2.5rem, 1.3rem + 6.1vw, 6rem);
   --text-5xl--line-height: 1;
 
   --ease-out: var(--ease-out-expo);

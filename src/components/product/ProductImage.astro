@@ -28,6 +28,8 @@ const { image, width, height, class: className } = Astro.props;
     alt={image.alt}
     width={width}
     height={height}
+    widths={[320, 480, width]}
+    sizes="(min-width: 1024px) 25vw, (min-width: 768px) 33vw, 50vw"
     class={className}
   />
 )}

@@ -30,7 +30,10 @@ const canonical = new URL(Astro.url.pathname, site.url).href;
 <html lang="en-GB" data-theme="light">
   <head>
     <meta charset="utf-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1, viewport-fit=cover"
+    />
     <title>{pageTitle}</title>
     <meta name="description" content={description} />
     <link rel="canonical" href={canonical} />
@@ -86,7 +89,7 @@ const canonical = new URL(Astro.url.pathname, site.url).href;
       set:html={JSON.stringify(storeJsonLd())}
     />
   </head>
-  <body class="flex min-h-screen flex-col">
+  <body class="flex min-h-dvh flex-col">
     <a
       href="#main"
       class="sr-only z-[var(--z-toast)] rounded-base bg-accent px-4 py-3 text-on-accent focus:not-sr-only focus:fixed focus:left-4 focus:top-4"

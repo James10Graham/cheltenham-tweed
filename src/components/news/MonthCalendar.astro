@@ -44,7 +44,7 @@ const weekdays = ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'];
                       href={`#${mark.id}`}
                       aria-label={`${spokenDay(block.key, n)}: ${mark.label}`}
                       class:list={[
-                        'mx-auto grid size-11 place-items-center rounded-base text-base font-semibold transition-colors duration-200',
+                        'mx-auto grid h-11 w-full place-items-center rounded-base text-base font-semibold transition-colors duration-200',
                         mark.kind === 'racing'
                           ? 'border border-brand-text bg-brand text-on-brand hover:bg-brand/85'
                           : 'border-2 border-fg text-fg hover:bg-tint',
@@ -53,7 +53,7 @@ const weekdays = ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'];
                       {n}
                     </a>
                   ) : (
-                    <span class="mx-auto grid size-11 place-items-center text-muted">
+                    <span class="mx-auto grid h-11 w-full place-items-center text-muted">
                       {n}
                     </span>
                   )}
